@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工业制造：极限降本 · 工序消除 · 质量规则化</title>
+<meta name="description" content="把制造成本拆解到材料、工艺、设备、能源四层，推演 90% 降本路线；用 DFMA 让三分之一工序消失；把历史质量事故转成可回归测试的生产检测规则。">
+<meta property="og:title" content="工业制造：极限降本 · 工序消除 · 质量规则化">
+<meta property="og:description" content="四层成本拆解 · 90% 降本量化推演 · DFMA 工序消除 · 质量事故规则化">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:#f6f8fb;--card:#ffffff;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;
+--accent:#2563eb;--accent-soft:#eff6ff;--warn:#b45309;--code:#f1f5f9;--shadow:0 1px 3px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.05)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:15.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.hero{background:radial-gradient(circle at 82% 15%,rgba(37,99,235,.45),transparent 42%),linear-gradient(125deg,#0b1220,#122243 55%,#0f2f5e);color:#fff;padding:64px 24px 58px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero-in{max-width:1320px;margin:auto;position:relative;z-index:1}
+.kicker{letter-spacing:.22em;font-size:12px;color:#93c5fd;text-transform:uppercase;font-weight:700;margin-bottom:14px}
+h1.title{font-size:clamp(28px,4.2vw,44px);line-height:1.25;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.subtitle{color:#cbd5e1;max-width:860px;margin:0 0 24px;font-size:16px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:6px 14px;font-size:13px;color:#e2e8f0}
+.wrap{max-width:1320px;margin:0 auto;padding:36px 24px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;align-items:start}
+.sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px;box-shadow:var(--shadow)}
+.sidebar h4{margin:0 0 14px;font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.sidebar a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:7px;font-size:13.5px;line-height:1.5;border-left:2px solid transparent}
+.sidebar a:hover{background:var(--accent-soft);color:var(--accent)}
+.sidebar a.toc-l3{padding-left:24px;font-size:12.5px;color:#94a3b8}
+.sidebar a.active{background:var(--accent-soft);color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 44px;box-shadow:var(--shadow);min-width:0}
+article h2{font-size:25px;line-height:1.4;margin:56px 0 18px;padding-left:14px;border-left:4px solid var(--accent);letter-spacing:-.01em}
+article h2:first-child{margin-top:0}
+article h3{font-size:18.5px;margin:32px 0 12px;color:#0f172a}
+article h4{font-size:16px;margin:24px 0 10px}
+article p{margin:12px 0}
+article strong{color:#0f172a}
+article a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+article ul,article ol{padding-left:24px;margin:12px 0}
+article li{margin:6px 0}
+article hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+table{border-collapse:collapse;width:100%;margin:20px 0 24px;font-size:14px;display:block;overflow-x:auto;white-space:normal}
+th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top;min-width:88px}
+th{background:#f8fafc;font-weight:700;color:#0f172a;white-space:nowrap}
+tbody tr:nth-child(even){background:#fbfcfe}
+tbody tr:hover{background:var(--accent-soft)}
+code{background:var(--code);padding:2px 6px;border-radius:5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.9em;color:#b91c1c}
+pre{background:#0f172a;color:#e2e8f0;padding:18px 20px;border-radius:10px;overflow-x:auto;line-height:1.7;margin:18px 0}
+pre code{background:none;padding:0;color:inherit;font-size:13px}
+blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid #f59e0b;background:#fffbeb;color:#78350f;border-radius:0 8px 8px 0}
+.footer{max-width:1320px;margin:0 auto 60px;padding:0 24px;color:var(--muted);font-size:13px;text-align:center}
+.top{position:fixed;right:26px;bottom:26px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;box-shadow:var(--shadow);font-size:18px;display:none;z-index:9}
+.top.show{display:block}
+.menubtn{display:none}
+@media(max-width:960px){
+.wrap{grid-template-columns:1fr;padding:20px 16px 60px;gap:18px}
+.sidebar{position:static;max-height:none;display:none}
+.sidebar.open{display:block}
+.menubtn{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;margin-bottom:16px;font-size:13px}
+article{padding:24px 20px}
+.hero{padding:44px 18px 40px}
+}
+@media print{
+.hero{background:#0f172a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sidebar,.top,.menubtn{display:none!important}
+.wrap{display:block;padding:0}
+article{border:0;box-shadow:none;padding:0}
+body{background:#fff;font-size:11pt}
+article h2{break-after:avoid}table,pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <div class="kicker">Industrial Manufacturing / Cost Engineering</div>
+  <h1 class="title">工业制造：极限降本 · 工序消除 · 质量规则化</h1>
+  <p class="subtitle">把制造成本拆解到材料、工艺、设备、能源四层，推演 90% 降本的可达边界；用 DFMA 让三分之一生产工序彻底消失；把历史质量事故转成可执行、可回归测试的生产检测规则。</p>
+  <div class="chips"><span class="chip">2026-11-29</span><span class="chip">四层成本模型</span><span class="chip">DFMA</span><span class="chip">事故 → 规则</span><span class="chip">案例与量化推演</span></div>
+  <button class="menubtn" type="button">目录</button>
+</div></header>
+<div class="wrap">
+  <nav class="sidebar"><h4>目录</h4><a class="toc-l2" href="#_2">摘要：一页结论</a>
+<a class="toc-l2" href="#_3">一、成本拆解：材料 / 工艺 / 设备 / 能源四层模型</a>
+<a class="toc-l3" href="#11">1.1 先纠正最常见的错位</a>
+<a class="toc-l3" href="#12">1.2 四层拆解框架</a>
+<a class="toc-l3" href="#13">1.3 行业结构差异决定主战场</a>
+<a class="toc-l3" href="#14">1.4 三把&quot;隐藏成本&quot;尺子</a>
+<a class="toc-l3" href="#15">1.5 颗粒度下沉是前提</a>
+<a class="toc-l2" href="#90">二、降本 90% 的技术路线</a>
+<a class="toc-l3" href="#21">2.1 先定口径</a>
+<a class="toc-l3" href="#22">2.2 五条路线（按杠杆从高到低）</a>
+<a class="toc-l3" href="#23-90-100">2.3 90% 的量化推演（基线 = 100）</a>
+<a class="toc-l3" href="#24">2.4 五条铁律</a>
+<a class="toc-l2" href="#13_1">三、让 1/3 生产工序彻底消失</a>
+<a class="toc-l3" href="#31">3.1 顺序不能颠倒</a>
+<a class="toc-l3" href="#32">3.2 最小零件数判据（四问）</a>
+<a class="toc-l3" href="#33">3.3 五个消除杠杆</a>
+<a class="toc-l3" href="#34">3.4 实证案例</a>
+<a class="toc-l3" href="#35">3.5 两周落地动作</a>
+<a class="toc-l3" href="#36">3.6 必须承认的边界</a>
+<a class="toc-l2" href="#_4">四、把历史质量事故变成自动检测规则</a>
+<a class="toc-l3" href="#41">4.1 六步转化闭环</a>
+<a class="toc-l3" href="#42-schema">4.2 规则条目 Schema（可执行）</a>
+<a class="toc-l3" href="#43">4.3 实证案例</a>
+<a class="toc-l3" href="#44">4.4 失败模式清单</a>
+<a class="toc-l3" href="#45">4.5 启动方式</a>
+<a class="toc-l2" href="#_5">五、整合落地路线图</a>
+<a class="toc-l2" href="#_6">六、证据边界</a></nav>
+  <article><h1 id="_1">工业制造：极限降本 · 工序消除 · 质量规则化</h1>
+<p><strong>日期</strong>：2026-11-29<br />
+<strong>范围说明</strong>：未指定具体产品，本文以"硬件制造产品"为通用对象；示例可平移到智能硬件（如 AI 助睡眠袜子）。所有数字需按具体产品的 BOM 与工艺路线复核，不同来源口径不完全可比，文末列出证据边界。</p>
+<hr />
+<h2 id="_2">摘要：一页结论</h2>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>判断</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>制造成本降低 90%</td>
+<td><strong>仅在"成本结构重写 + 产品重新定义"下逼近；单纯在现有产品上优化不可达</strong></td>
+<td>行业公开标杆多在 26%–58%（宁德时代 -33%/-42%、广汽埃安 -58%、悦达纺织 -26%）；特斯拉 2017–2024 单车制造成本 -50%，已是极限案例</td>
+</tr>
+<tr>
+<td>设计让 1/3 工序消失</td>
+<td><strong>可达，且是最稳的降本来源</strong></td>
+<td>DFMA 案例零件数 -33%～-85%、装配作业数最多 -69%、装配时间 -60%；BDI 案例均值：零件 -54%、装配时间 -60%、总成本 -50%</td>
+</tr>
+<tr>
+<td>质量事故 → 自动检测规则</td>
+<td><strong>成熟方法论已存在，瓶颈在"规则有效性验证"而非 AI 模型</strong></td>
+<td>唐钢 707 参数 + 三层规则库：内部缺陷判定准确率 25%→85.6%；某 FAB 自动拦截率 54%→94%，事故 3.7 起/月→0.6 起/月</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：降本的对象不是费用表，是产品架构；工序不是"优化"掉的是"设计掉"的；事故不是"总结"掉的，是变成可执行、可回归测试的规则后自动拦掉的。</p>
+<hr />
+<h2 id="_3">一、成本拆解：材料 / 工艺 / 设备 / 能源四层模型</h2>
+<h3 id="11">1.1 先纠正最常见的错位</h3>
+<p>2025 年规上工业企业每 100 元营收中，营业成本 85.31 元、期间费用 8.62 元，前者是后者近 10 倍。但多数降本会议只讨论那 8.62 元。制造业成本结构里，直接材料通常占 57%–88%，直接人工只有 6%–17%——人工是可见度最高、却往往不是最大的一项。</p>
+<h3 id="12">1.2 四层拆解框架</h3>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>成本内容</th>
+<th>核心动因</th>
+<th>核算粒度</th>
+<th>第一杠杆</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>材料</strong></td>
+<td>主材、辅料、标准件、包装</td>
+<td>用量 × 单价 × (1+损耗率)；设计选型</td>
+<td>单件 BOM / 单批次</td>
+<td>材料替代、减量、平台化复用、国产对标</td>
+</tr>
+<tr>
+<td><strong>工艺</strong></td>
+<td>加工、装配、检测、返工、换型</td>
+<td>节拍 × 工时费率；工序数；良率</td>
+<td>单工序 / 单动作</td>
+<td>工序合并、消除二次加工、自动化</td>
+</tr>
+<tr>
+<td><strong>设备</strong></td>
+<td>折旧、模具、维修、空转</td>
+<td>固定投资 ÷ (产能 × 利用率 × 良率)</td>
+<td>单机 / 单模具</td>
+<td>提高利用率、通用工装、共享产能</td>
+</tr>
+<tr>
+<td><strong>能源</strong></td>
+<td>电、气、水、蒸汽、厂务</td>
+<td>单位能耗 × 单价 × 工况</td>
+<td>单机 / 单工序 / 单件</td>
+<td>短流程、余热回收、AI 能耗优化</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两条必须写进模型的公式</strong>：</p>
+<pre><code>单位完全成本 = (Σ 各工序分摊成本) / 良率          ← 良率是乘数，不是减项
+单位固定成本 = 固定投资 / (产能 × 利用率 × 良率)   ← 重资产行业只有&quot;极限摊薄&quot;
+</code></pre>
+<h3 id="13">1.3 行业结构差异决定主战场</h3>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th>主导成本</th>
+<th>第一杠杆</th>
+<th>可达量级（公开口径）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机床整机</td>
+<td>材料 79.50%</td>
+<td>采购 + 设计降材</td>
+<td>材料每降 1% ≈ 成本降 0.8%</td>
+</tr>
+<tr>
+<td>汽车零部件</td>
+<td>材料 55%–80%</td>
+<td>架构重构、平台化</td>
+<td>后底板 -40%；单车制造成本 -50%（特斯拉）</td>
+</tr>
+<tr>
+<td>晶圆代工</td>
+<td>制造费用 91.24%、人工 0.59%</td>
+<td>利用率 × 良率</td>
+<td>折旧 50%–65%，停机即亏</td>
+</tr>
+<tr>
+<td>光伏组件</td>
+<td>银浆 17% &gt; 硅料 14% &gt; 玻璃 13%</td>
+<td>材料替代（去银化）</td>
+<td>单瓦 -0.02 元，非硅 -10%～20%</td>
+</tr>
+<tr>
+<td>钢铁</td>
+<td>原料 + 能源</td>
+<td>短流程 + 极致能效</td>
+<td>吨钢能源 -27 元；AI 单吨 -82 元</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14">1.4 三把"隐藏成本"尺子</h3>
+<ol>
+<li><strong>良率</strong>：28nm 良率 94%–97%，3nm 仅 70%–80%；良率每 +1pp 等价于单位固定成本同比例摊薄。硅片 TOP3 与二线良率差 2.6pp，单 GW 年成本差超 4200 万元。</li>
+<li><strong>分摊方式</strong>：某汽配厂用标准成本法算出爆款毛利 8%、想停产；换作业成本法后真实毛利 18%，而准备转产的小众产品实际为 <strong>-3%</strong>。</li>
+<li><strong>非增值作业</strong>：返工、等待、库存、空转、过度设计。丰田 CCC21 的路径不是逼供应商让利，而是"这张图纸为什么必须这样画"。</li>
+</ol>
+<h3 id="15">1.5 颗粒度下沉是前提</h3>
+<p>佰工钢铁把单卷钢材拆到数百上千项指标、数百根辊子的单台耗电与工况差异，发现同类钢卷制造成本差 100 元/吨（140–240 元/吨），根因是过度煤气消耗与坯料温度不达标，最终单吨降本 82 元。<strong>没有单件账，任何降本目标都是在平均数上做算术。</strong></p>
+<hr />
+<h2 id="90">二、降本 90% 的技术路线</h2>
+<h3 id="21">2.1 先定口径</h3>
+<p>90% 必须声明是"BOM 成本""转换成本"还是"完全成本"。否则最常见的结局是<strong>成本转移</strong>：压价把成本转到质量风险，一体化压铸把成本转到车主维修账单，砍产能利用率把成本转到折旧。真正可持续的降本必须同时改善质量、效率、能耗三项指标。</p>
+<h3 id="22">2.2 五条路线（按杠杆从高到低）</h3>
+<p><strong>A. 架构重构——用零件数换成本（10%–40% 量级）</strong>
+- 特斯拉 Model Y 后底板：70 余零件 → 1 个铸件，制造时间 1–2 小时 → 2–3 分钟，后底板成本约 -40%；前机舱 + 后地板 171 件 → 2 件，焊点 -1600。
+- Cybercab 极限版：取消整座涂装车间，反应注塑直接上色，省下数亿美元产线投入和约 100 万工时；模组间无线通信省线束；高温保险丝改专利接触器。
+- 代价：铝合金碰撞后易脆裂、压铸件往往只能整体更换，维修性与保费争议真实存在。<strong>降本不得把成本转移给下游。</strong></p>
+<p><strong>B. 材料与能源替代——用物理参数换成本</strong>
+- 光伏去银化：贱金属替代银，单瓦 -0.02 元；铜电镀无银方案已 10GW 级量产。
+- 钢铁短流程：石钢全废钢电炉吨钢综合能耗 -62%、碳排 -75%；宝钢 HyRESP 氢基竖炉 + 电炉近零碳产线，能耗较传统全流程 -33%～-45%。</p>
+<p><strong>C. 数智化——用信息换成本（10%–40%，最普适）</strong></p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>成效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宁德时代溧阳灯塔工厂</td>
+<td>产能 +320%、制造成本 -33%、缺陷 PPM→PPB、碳排 -47.4%</td>
+</tr>
+<tr>
+<td>宁德时代宁德基地</td>
+<td>生产成本 -42%、节拍 -50%、缺陷 -80%</td>
+</tr>
+<tr>
+<td>广汽埃安广州</td>
+<td>生产效率 +50%、制造成本 -58%、一次合格率 +8%</td>
+</tr>
+<tr>
+<td>京东方福州 8.5 代线</td>
+<td>不增设备投资，单位成本 -34%、电耗 -39%</td>
+</tr>
+<tr>
+<td>悦达纺织</td>
+<td>万锭用工 55→15 人、制造成本 -26%、缺陷 -90%</td>
+</tr>
+<tr>
+<td>佛吉亚盐城</td>
+<td>客户投诉 -94%、报废成本 -75.8%</td>
+</tr>
+</tbody>
+</table>
+<p>机理不在"替代人"，而在：事后月末平均账 → 实时单件账；抽样检测 → 全检 + 虚拟量测；被动维修 → 提前预警。</p>
+<p><strong>D. 良率与质量成本</strong>：海尔青岛质量成本 -72%、缺陷率 -40%；亿纬荆门单位制造成本 -41%、缺陷率 -52%。质量成本是最容易被忽略的"第二材料费"。</p>
+<p><strong>E. 供应链与组织</strong>：目标成本法（市场价 − 目标利润 → 零部件目标售价）、作业成本法、平台化复用；新航科技把设计源头 80% 成本锁进"最优解"，滤材品种 100+ → 60–70 种，供应商 16 → 10 家换 3pp 以上单价下浮；零跑自制 65% 整车成本、平台通用化率 90%，四工序集中一厂省 3 次包装/运输/出入库，单套电驱省约 50 元。</p>
+<h3 id="23-90-100">2.3 90% 的量化推演（基线 = 100）</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th style="text-align: right;">降幅</th>
+<th style="text-align: right;">累计成本</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线完全成本</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">100</td>
+<td>含材料、工艺、设备、能源、质量成本</td>
+</tr>
+<tr>
+<td>架构重构（零件/工序合并）</td>
+<td style="text-align: right;">-30</td>
+<td style="text-align: right;">70</td>
+<td>需产品级重设计</td>
+</tr>
+<tr>
+<td>材料与能源替代</td>
+<td style="text-align: right;">-12</td>
+<td style="text-align: right;">58</td>
+<td>需工艺验证与供应链配合</td>
+</tr>
+<tr>
+<td>数字化 / 单件账 / 自动化</td>
+<td style="text-align: right;">-15</td>
+<td style="text-align: right;">43</td>
+<td>灯塔工厂可达区间</td>
+</tr>
+<tr>
+<td>良率与质量成本压缩</td>
+<td style="text-align: right;">-10</td>
+<td style="text-align: right;">33</td>
+<td>PPM→PPB 量级</td>
+</tr>
+<tr>
+<td>平台化、规模摊薄、供应链结构</td>
+<td style="text-align: right;">-10</td>
+<td style="text-align: right;">23</td>
+<td>依赖销量</td>
+</tr>
+<tr>
+<td><strong>小计：现有产品框架内的极限</strong></td>
+<td style="text-align: right;"><strong>-77%</strong></td>
+<td style="text-align: right;"><strong>23</strong></td>
+<td>已属激进组合</td>
+</tr>
+<tr>
+<td>产品重新定义（功能软件化 / 服务化 / 共享产能 / 去硬件化）</td>
+<td style="text-align: right;">-8～-13</td>
+<td style="text-align: right;"><strong>10–15</strong></td>
+<td>90% 只在跳出原产品定义后成立</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：对"同一个产品、同一套功能、同样的产量"降本 90%，工程上不成立；对"用完全不同的方式交付同样价值"降本 90% 才有可能。把目标表述为<strong>"工序成本降 90%"或"单位转换成本降 90%"</strong>，比"总成本降 90%"更可执行、也更可验收。</p>
+<h3 id="24">2.4 五条铁律</h3>
+<ol>
+<li>先拆结构，再谈砍价。</li>
+<li>设计锁成本，制造提效率，采购换结构。</li>
+<li>良率是乘数，不是可打折的选项。</li>
+<li>重资产行业没有"极限降本"，只有"极限摊薄"。</li>
+<li>降本不能把成本搬到别处去。</li>
+</ol>
+<hr />
+<h2 id="13_1">三、让 1/3 生产工序彻底消失</h2>
+<h3 id="31">3.1 顺序不能颠倒</h3>
+<p><strong>先做 DFA 砍零件 → 再做 DFM 定工艺 → 最后才谈公差与材料。</strong> 反过来先选工艺，就会被既有工艺路线牵着走，只能微调。</p>
+<h3 id="32">3.2 最小零件数判据（四问）</h3>
+<p>对 BOM 每一行问：
+1. 它与相邻件之间需要<strong>相对运动</strong>吗？
+2. 需要<strong>单独更换或维修</strong>吗？
+3. <strong>材质相同</strong>吗？
+4. 能由相邻件<strong>一体成型</strong>吗？</p>
+<p>四问全答"否"的，通常是铆钉、垫片、束线带、纯固定支架——优先圈出删除或合并。</p>
+<h3 id="33">3.3 五个消除杠杆</h3>
+<table>
+<thead>
+<tr>
+<th>杠杆</th>
+<th>动作</th>
+<th>是否需要一次性模具投入</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>零件合并</td>
+<td>多个固定/承托件 → 一个注塑/铸/冲压件</td>
+<td>通常需要</td>
+<td>批量足够大</td>
+</tr>
+<tr>
+<td>改接合方式</td>
+<td>焊接→折弯；螺纹→卡扣/铆接/点焊</td>
+<td>通常不需要</td>
+<td><strong>小批量首选</strong></td>
+</tr>
+<tr>
+<td>让工艺自我完成</td>
+<td>自定位、防错结构、免喷涂塑料、自去毛刺</td>
+<td>不一定</td>
+<td>消除对位/返修/二次加工</td>
+</tr>
+<tr>
+<td>标准件与统一规格</td>
+<td>统一紧固件、减少零件种类</td>
+<td>不需要</td>
+<td>压缩备料、换刀、库存工序</td>
+</tr>
+<tr>
+<td>公差与表面处理瘦身</td>
+<td>非关键尺寸放宽、简化表面处理</td>
+<td>不需要</td>
+<td>消除精加工与检测工序</td>
+</tr>
+</tbody>
+</table>
+<p><strong>回本件数决策门</strong>：<code>N_breakeven = 模具一次性投入 / 单件节省</code>。例：模具 18 万、每件省 132 元 → 回本点第 1364 件；若该款仅计划 300 件，一体冲压方案应直接否决，改走"不需开模"的杠杆。</p>
+<h3 id="34">3.4 实证案例</h3>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>零件数</th>
+<th>工序/装配</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北汽前端中柱（DFMA 一手论文）</td>
+<td>35 → 12（-66%）</td>
+<td>制造时间 -76%，装配效率 +70%</td>
+<td>制造成本 -30%，减重 24%</td>
+</tr>
+<tr>
+<td>Southco 定制铰链</td>
+<td>45 → 30（-33%）</td>
+<td>装配作业 14 → 5（-69%）；消除 3 套冲压模具、1 道攻丝、1 次拧螺丝</td>
+<td>总成本 -53%</td>
+</tr>
+<tr>
+<td>IGT 游戏机电子箱</td>
+<td>2 块 PCB → 1 块</td>
+<td>人工与装配时间 -50%</td>
+<td>总成本 -40%</td>
+</tr>
+<tr>
+<td>GE CFM LEAP 燃油喷嘴</td>
+<td>20 → 1（增材制造）</td>
+<td>焊接/钎焊工序全部消失</td>
+<td>更轻、寿命更长</td>
+</tr>
+<tr>
+<td>北汽豫新（工装改造 + 工序合并）</td>
+<td>—</td>
+<td>换型时长 -95.8%，单班产出 +37.23%</td>
+<td>一次下线合格率 +35%，无大额设备投入</td>
+</tr>
+<tr>
+<td>BDI 案例均值</td>
+<td>-54%</td>
+<td>装配时间 -60%，开发时间 -45%</td>
+<td>总成本 -50%，人工 -42%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注意</strong>：零件数减少与成本下降不成正比。某手环零件数 -63.6%，但零件成本只降 19.3%——合并件更复杂、模具更贵、公差更难守、良率更低。<strong>评估必须把料钱、工时钱、模具摊提三笔分开算。</strong></p>
+<h3 id="35">3.5 两周落地动作</h3>
+<ol>
+<li>打印在产产品的 BOM 与工艺路线，去产线站 20 分钟，每行只填一栏："这个零件被碰了几次、每次几秒"。</li>
+<li>逐行跑四问，圈出所有"否"行（第一轮圈出三行就有价值）。</li>
+<li>把圈出的三行拿去问产线组长："这个能不能不要？"——五分钟内就能知道谁真正懂这个产品。</li>
+<li>按"是否需一次性投入"分组，先做不需开模的，按回本件数决定是否开模。</li>
+<li>新旧方案同时列：装配时间、紧固件数量、零件数、模具摊提、良率风险五项，用 DFA Index 做横向量尺。</li>
+</ol>
+<h3 id="36">3.6 必须承认的边界</h3>
+<p>维修性下降（一体化件损坏需整体更换）、供应商工艺能力约束、小批量开模不经济、不同来源案例口径出入（如北汽减重 24% 与 30% 两种表述）。DFA 判据中的"是否需要更换/维修"一条，正是为维修性保留的闸门。</p>
+<hr />
+<h2 id="_4">四、把历史质量事故变成自动检测规则</h2>
+<h3 id="41">4.1 六步转化闭环</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>关键动作</th>
+<th>产出物</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 事故结构化复盘</td>
+<td>时间线、现象、影响批次、4M1E/5Why 溯因</td>
+<td>结构化事故档案</td>
+<td>找到"本应拦住却漏掉"的那个检测点</td>
+</tr>
+<tr>
+<td>② 定位检测缺口</td>
+<td>区分：没有规则 / 规则空转 / 阈值错位</td>
+<td>缺口清单</td>
+<td>明确缺口类型</td>
+</tr>
+<tr>
+<td>③ 缺陷模式抽象</td>
+<td>个案 → 可判定条件（参数区间、组合、时序）</td>
+<td>规则草案</td>
+<td>在历史事故样本上能复现告警</td>
+</tr>
+<tr>
+<td>④ 正反样本验证</td>
+<td>事故样本必须命中；合规样本必须不报</td>
+<td>回归测试夹具</td>
+<td><strong>无正样本不知规则是否生效；无反样本迟早被无视</strong></td>
+</tr>
+<tr>
+<td>⑤ 分级响应闭环</td>
+<td>提示 / 预警 / 停线隔离；自动 Hold Lot、OCAP、8D、CAPA</td>
+<td>处置 SOP + 升级条款</td>
+<td>拦截可追溯、有签核、有封存链</td>
+</tr>
+<tr>
+<td>⑥ 度量与迭代</td>
+<td>漏检率、误报率、复发间隔、命中率</td>
+<td>规则库版本台账</td>
+<td>同类事故复发率下降且误报可控</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心原则：自动化的是"围堵"，不是"判断"。</strong> 系统负责判异、界定风险批、自动锁库/冻结在制品；根因定性与整改方案仍由人签核，但每条人工结论都应回写为规则或阈值调整。</p>
+<h3 id="42-schema">4.2 规则条目 Schema（可执行）</h3>
+<pre><code class="language-yaml">rule_id: Q-2026-0417
+source_incident: INC-2024-0913        # 来源事故编号，可回溯
+failure_mode: 超声波焊接虚焊
+trigger:
+  signal: 焊接机实时功率
+  pattern: 连续6点下降
+  threshold: 衰减斜率 &gt; 设定值
+detection_point: 焊接工序在线
+severity: Critical
+response: 自动停线隔离 + MES Hold Lot + OCAP
+positive_samples: [INC-2024-0913, LOT-240913-A]
+negative_samples: [LOT-241101-B, LOT-241102-C]
+owner: 工艺工程师 / 质量工程师
+version: v2.1
+writeback: [PFMEA, Control Plan, OCAP]
+review_cycle: 季度
+</code></pre>
+<h3 id="43">4.3 实证案例</h3>
+<ul>
+<li><strong>唐钢铸坯在线判定</strong>：数据采集—规则引擎—智能判定三层架构，实时采集 707 个工艺参数，可动态配置的三层冶金质量规则库 + SPC 判异；内部缺陷判定准确率 <strong>25% → 85.6%</strong>，综合准确率 98.5%，人工复判工作量 -75%。</li>
+<li><strong>某 FAB 的 MES/QMS 联动</strong>：CVD 膜厚 Rule 1–4 + 趋势规则，按优先级映射 Critical/High/Medium 三级 Hold。自动拦截率 <strong>54% → 94%</strong>，异常响应 32min → 2.3min，Critical Hold 8min → 18s，质量事故 <strong>3.7 起/月 → 0.6 起/月</strong>，6 个月 47 次有效拦截、减少损失约 560 万元。</li>
+<li><strong>电芯虚焊事故</strong>：4 小时巡检拉力仍无法定位；改为对超声波焊接机功率做实时 SPC，一次"连续 6 点下降"报警后停机检查，定位根因并改造设备，批量报废事故未再发生。</li>
+<li><strong>京东方面板</strong>：把处理过的异常案例转化为规则库，根因分析结果作为工艺调整输入，从被动响应转向主动干预。</li>
+<li><strong>跨行业印证</strong>：KNighter 把历史修复补丁蒸馏成静态检查器，在 Linux 内核挖出 92 个潜伏漏洞（77 个确认、30 个 CVE）——"一个补丁 = 一条规则"的范式与制造业"一个事故 = 一条规则"完全同构。</li>
+</ul>
+<h3 id="44">4.4 失败模式清单</h3>
+<table>
+<thead>
+<tr>
+<th>失败模式</th>
+<th>表现</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则空转</td>
+<td>规则写了但从未匹配，报告一直显示"无异常"</td>
+<td>每条规则必须有"必报夹具"，冻结为回归测试</td>
+</tr>
+<tr>
+<td>误报泛滥</td>
+<td>狼来了，团队学会无视告警</td>
+<td>初期只启用 2–3 种强相关模式；做误判分类迭代</td>
+</tr>
+<tr>
+<td>只有全检没有敏感度设计</td>
+<td>检查表纸面游戏</td>
+<td>按失效模式敏感度分级抽样，用参数趋势而非合格/不合格二元判定</td>
+</tr>
+<tr>
+<td>静态规则当万能</td>
+<td>语义/逻辑型缺陷免疫</td>
+<td>逻辑漏洞靠动态验证与人工评审</td>
+</tr>
+<tr>
+<td>阈值与环境耦合</td>
+<td>漏检其实是光照/相机问题</td>
+<td>诊断顺序：先采集，再模型，最后阈值</td>
+</tr>
+<tr>
+<td>平均指标掩盖关键缺陷</td>
+<td>AOI 整体 recall 0.624，但 defect 类仅 0.249</td>
+<td><strong>分类别报告 precision/recall</strong></td>
+</tr>
+<tr>
+<td>未回写文件</td>
+<td>8D 关闭但 PFMEA/控制计划没改</td>
+<td>D4/D6/D7 强制回写，否则不算闭环</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45">4.5 启动方式</h3>
+<p>先选 <strong>3 起最贵/最丢人</strong>的历史事故做完整转化试点，不追求规则数量。每起产出：一条可复现规则 + 一组正样本 + 一组反样本 + 一份回写记录。上线后只跟踪四个数：漏检率、误报率、同类事故复发间隔、规则命中率。</p>
+<hr />
+<h2 id="_5">五、整合落地路线图</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>动作</th>
+<th>交付物 / KPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0–3 月</strong></td>
+<td>建立单件级成本账（材料/工艺/设备/能源四维）；BOM 四问筛选；选 3 起历史事故做规则化试点</td>
+<td>单件成本模型；可删工序清单（不增开模部分先落地）；3 条带正反样本的规则</td>
+</tr>
+<tr>
+<td><strong>3–12 月</strong></td>
+<td>1 条产品线做 DFMA 重构（DFA→DFM）；SPC + MES Hold 规则引擎上线；目标成本法与 ABC 分摊；材料/能源替代试点</td>
+<td>工序数 -1/3；一次合格率、漏检率、误报率、OEE 仪表盘</td>
+</tr>
+<tr>
+<td><strong>1–3 年</strong></td>
+<td>架构级重构（一体化成型/模块化平台）；AI 全检 + 虚拟量测；供应链结构重组；产品服务化/软件化</td>
+<td>单位完全成本进入"90% 路线图"最后两档（10–15/基线 100）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>贯穿全程的仪表盘</strong>：单位完全成本、良率、非增值作业时间、工序数、一次合格率、漏检率、误报率、OEE、产能利用率。任何只改善其中一项、恶化其他的动作，判定为成本转移而非降本。</p>
+<hr />
+<h2 id="_6">六、证据边界</h2>
+<ul>
+<li>"制造成本降低 33%/41%/42%/58%""单车制造成本 -50%""后底板 -40%"等为企业/WEF/券商口径，基数分别可能是单位制造成本、转换成本、BOM 成本或完全成本，横向不可直接比较。</li>
+<li>特斯拉一体化压铸降本数字为公开二手转述，非官方审计口径；一体化压铸的维修性代价为行业公开争议。</li>
+<li>MiDFUN 的 SPC-OCAP-8D 案例、部分研发缺陷分析为厂商模拟/示意数据，用于说明方法而非行业基准。</li>
+<li>北汽减重数据存在 24% 与 30% 两种二手表述，以一手论文表格口径为准。</li>
+<li>医疗、软件行业案例用于说明"事故→规则"范式的跨行业通用性，不直接换算为制造业收益。</li>
+</ul>
+<p><strong>主要来源</strong>：国家统计局口径成本分析、A 股制造业年报结构、WEF 全球灯塔工厂 2026、DFMA/Boothroyd Dewhurst 一手论文与案例库、唐钢《铸坯在线质量监控与判定系统的开发和应用》、中国信通院《工业智能创新发展报告 2026》、中钢协极致能效工程、企业公开披露（宁德时代、马钢、佰工钢铁、新航科技、零跑、京东方面板等）。</p></article>
+</div>
+<div class="footer">研究笔记 · 数据口径与证据边界见报告第六节 · <a href="report.md">查看原始 Markdown</a></div>
+<button class="top" type="button" aria-label="回到顶部">↑</button>
+<script>
+const links=[...document.querySelectorAll('.sidebar a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active'));const a=links.find(a=>a.getAttribute('href')==='#'+e.target.id);if(a){a.classList.add('active');a.scrollIntoView({block:'nearest'})}}})},{rootMargin:'-12% 0px -78% 0px'});
+ sections.forEach(s=>io.observe(s));
+}
+const btn=document.querySelector('.top');
+window.addEventListener('scroll',()=>btn.classList.toggle('show',window.scrollY>500),{passive:true});
+btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.querySelector('.menubtn').addEventListener('click',()=>document.querySelector('.sidebar').classList.toggle('open'));
+</script>
+</body>
+</html>
